@@ -1,4 +1,11 @@
+from donnees_csv import symbole_existe_dans_csv
+from supprimer import supprimer_action
+from afficher import afficher_portfolio
 def main():
+    portfolio = {
+    "AAPL": {"quantite": 5, "prix_achat": 180.0},
+    "MSFT": {"quantite": 2, "prix_achat": 410.0},
+}
     while True:
         afficher_menu()
         choix = int(input("Entrez votre choix ").strip())
@@ -6,9 +13,9 @@ def main():
             case 1 : 
                 print("Ajouter une action")
             case 2 : 
-                print("Supprimer une action")
+                supprimer_action(portfolio)
             case 3 : 
-                  print("3. Afficher le portfolio")
+                  afficher_portfolio(portfolio)
             case 4 : 
                 print("4. Afficher les performances")
             case 5 : 
