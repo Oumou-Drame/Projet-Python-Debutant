@@ -1,27 +1,30 @@
+from donnees_csv import creation_dictionnaire
+from donnees_csv import symbole_existe_dans_csv
 def ajouter_action(portfolio):
   print("\n--- Ajouter une action ---")
 
 #Création du dictionnaire des symboles et prix à partir du fichier csv
-  prix_actuels = {}
-  with open("symboles_prix.csv", mode="r", encoding="utf-8") as fichier:
-    fichier.readline()  # ignore l'en-tête du fichier csv
-    for ligne in fichier:
-      ligne = ligne.strip()
-      if ligne != "":
-        parties = ligne.split(",")
-        symbole_csv = parties[0].strip().upper()
-        prix_csv = float(parties[1].strip())
-        prix_actuels[symbole_csv] = prix_csv
+  #prix_actuels = {}
+  #with open("symboles_prix.csv", mode="r", encoding="utf-8") as fichier:
+   # fichier.readline()  # ignore l'en-tête du fichier csv
+   # for ligne in fichier:
+    #  ligne = ligne.strip()
+   #   if ligne != "":
+   #     parties = ligne.split(",")
+  #      symbole_csv = parties[0].strip().upper()
+  #      prix_csv = float(parties[1].strip())
+  #      prix_actuels[symbole_csv] = prix_csv
 
   # 1. Vérifions que le symbole existe dans le CSV des prix actuels
-  symbole = input("Entrez le symbole de l'action: ").strip().upper()
-  while symbole not in prix_actuels:
-    symbole = (
-        input("Symbole invalide, veuillez entrer un symbole valide: ")
-        .strip()
-        .upper()
-    )
-
+ # symbole = input("Entrez le symbole de l'action: ").strip().upper()
+  #while symbole not in prix_actuels:
+   # symbole = (
+    #    input("Symbole invalide, veuillez entrer un symbole valide: ")
+     #   .strip()
+      #  .upper()
+    #)
+  prix_actuels = creation_dictionnaire()
+  symbole = symbole_existe_dans_csv(prix_actuels)
   # 2. Validation du nombre d'actions qui est un entier strictement positif
   nb_actions = input("Entrez le nombre d'actions: ").strip()
   while not nb_actions.isdigit() or int(nb_actions) <= 0: #On vérifie si l'utilisateur a entré un entier strictement positif

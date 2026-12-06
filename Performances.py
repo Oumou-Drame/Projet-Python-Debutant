@@ -1,3 +1,4 @@
+from donnees_csv import creation_dictionnaire
 def afficher_performances(portfolio):
   print("\n--- Performances du portfolio ---")
 
@@ -6,18 +7,19 @@ def afficher_performances(portfolio):
     return
 
   # 1. Lecture des prix actuels depuis le CSV
-  prix_actuels = {}
-  with open("symboles_prix.csv", mode="r", encoding="utf-8") as fichier:
+  #prix_actuels = {}
+  #with open("symboles_prix.csv", mode="r", encoding="utf-8") as fichier:
     fichier.readline()  # ignore l'en-tête
-    for ligne in fichier:
-      ligne = ligne.strip()
-      if ligne != "":
-        parties = ligne.split(",")
-        symbole_csv = parties[0].strip().upper()
-        prix_csv = float(parties[1].strip())
-        prix_actuels[symbole_csv] = prix_csv
+    #for ligne in fichier:
+      #ligne = ligne.strip()
+      #if ligne != "":
+       # parties = ligne.split(",")
+        #symbole_csv = parties[0].strip().upper()
+        #prix_csv = float(parties[1].strip())
+        #prix_actuels[symbole_csv] = prix_csv
 
   # 2. Calculons et affichons le gain ou la perte
+  prix_actuels = creation_dictionnaire()
   gain_perte_total = 0.0
 
   for symbole, infos in portfolio.items():
